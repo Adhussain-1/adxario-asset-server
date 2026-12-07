@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: adxario-asset-mcp
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./mcp-asset-server/Dockerfile
+    disk:
+      name: adxario-assets
+      mountPath: /data
+      sizeGB: 2
+    envVars:
+      - key: ASSET_DIR
+        value: /data/assets
+      - key: MAX_DOWNLOAD_MB
+        value: "300"
+      - key: SKETCHFAB_API_TOKEN
+        sync: false
